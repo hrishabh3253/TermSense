@@ -1,0 +1,11 @@
+# What the web server needs (Linux / Docker / Render). The desktop extras are in requirements.txt.
+anthropic>=2.17
+pydantic>=2.12
+fastapi>=0.165
+uvicorn[standard]>=0.52
+python-multipart>=0.0.20
+httpx>=0.28
+sqlalchemy>=2.0
+psycopg[binary]>=3.2
+pypdf>=6.0
+python-docx>=1.1

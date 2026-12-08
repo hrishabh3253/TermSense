@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  body { min-width: 380px; margin: 0; padding: 16px; font: 14px system-ui, "Segoe UI", sans-serif; color: #161b26; background: #fff; }
+  @media (prefers-color-scheme: dark) { body { color: #e7e9f0; background: #141925; } input { background: #1b2130; color: inherit; border-color: #262d3d; } }
+  h1 { font-size: 16px; margin: 0 0 12px; }
+  label { display: block; font-weight: 600; font-size: 13px; margin: 12px 0 4px; }
+  input { width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid #e3e6ee; border-radius: 8px; font: inherit; }
+  p { font-size: 12px; opacity: .75; margin: 4px 0 0; }
+  .row { display: flex; gap: 8px; margin-top: 16px; }
+  button { padding: 8px 14px; border: 0; border-radius: 8px; background: #4f46e5; color: #fff; font: inherit; cursor: pointer; }
+  button.alt { background: transparent; color: inherit; border: 1px solid #e3e6ee; }
+  #msg { margin-top: 12px; font-size: 13px; }
+  .err { color: #c8261b; } .ok { color: #0b7a4b; }
+</style>
+</head>
+<body>
+  <h1>TermSense settings</h1>
+  <label for="server">Server address</label>
+  <input id="server" placeholder="http://127.0.0.1:8765">
+  <p>Leave as <code>http://127.0.0.1:8765</code> for the desktop app, or use your site, e.g. <code>https://termsense.onrender.com</code>.</p>
+  <label for="token">API token <span style="font-weight:400">(only for a site with accounts)</span></label>
+  <input id="token" placeholder="ts_…" autocomplete="off" spellcheck="false">
+  <p>Create one on your TermSense site: Account → Browser extension → Create token.</p>
+  <div class="row"><button id="save">Save &amp; test</button><button id="reset" class="alt">Use desktop app</button></div>
+  <div id="msg" role="status"></div>
+  <script src="common.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

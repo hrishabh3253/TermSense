@@ -1,0 +1,38 @@
+PIXELVAULT TERMS OF SERVICE
+Version 1.0 — Last updated: 10 January 2026
+
+1. About these Terms
+These Terms govern your use of PixelVault, a cloud photo storage service operated by PixelVault Ltd, 14 Harbour Street, Dublin, Ireland. By creating an account you agree to these Terms.
+
+2. Plans and Billing
+PixelVault offers a free plan with 15 GB of storage and paid plans billed monthly or yearly. Paid plans renew automatically at the end of each billing period. We may change our prices at any time.
+
+3. Refunds
+If you are not happy with a paid plan, you can request a full refund within 30 days of any charge by contacting support@pixelvault.example.
+
+4. Cancelling
+To cancel a paid plan, send an email to support@pixelvault.example at least 7 days before your renewal date. Cancellation takes effect at the end of the current billing period.
+
+5. Your Photos
+You keep all rights to the photos and videos you upload. You give us a limited licence to store, copy and display your content only as needed to run the service for you.
+
+6. Your Data
+We collect your email address, payment details and basic usage information. We do not sell your personal information and we do not share it with advertisers.
+
+7. Deleting Your Account
+You can delete your account at any time. After deletion we keep your photos and account data for 90 days before permanently erasing them.
+
+8. Service Availability
+We aim to keep PixelVault available at all times but do not guarantee uninterrupted access. We may suspend the service for maintenance.
+
+9. Ending Your Account
+We may suspend or close your account if you seriously or repeatedly break these Terms. We will give you notice and a chance to download your photos first, unless the law prevents us.
+
+10. Liability
+Nothing in these Terms limits our liability for losses caused by our negligence. Otherwise, our total liability is limited to the amount you paid us in the 12 months before the claim.
+
+11. Disputes
+If we have a dispute, you can bring a claim in the courts of the country where you live.
+
+12. Changes to these Terms
+We may update these Terms. We will notify you by email of any change.

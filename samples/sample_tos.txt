@@ -1,0 +1,40 @@
+STREAMLY TERMS OF SERVICE
+(Fictional sample document for testing TermSense.)
+
+Last updated: January 1, 2026
+
+1. Acceptance of Terms
+By creating an account or using the Streamly app, you agree to be bound by these Terms of Service. If you do not agree, do not use the service.
+
+2. Subscriptions and Billing
+Your subscription will automatically renew at the end of each billing period unless you cancel at least 48 hours before the renewal date. We may change subscription prices at any time; continued use after a price change means you accept the new price. All fees are non-refundable, including for partially used periods.
+
+3. Free Trials
+Free trials convert to a paid subscription automatically on the last day of the trial. We will charge the payment method on file without further notice.
+
+4. Your Content
+You retain ownership of the playlists, reviews and comments you post. However, you grant Streamly a worldwide, perpetual, irrevocable, royalty-free license to use, copy, modify, publish and sublicense your content for any purpose, including advertising.
+
+5. Information We Collect
+We collect your name, email address, payment details, device identifiers, approximate location, and your listening history. We may also collect contacts from your address book if you choose to find friends.
+
+6. Sharing of Information
+We may share your personal information with advertising partners, analytics providers and affiliated companies. We may sell aggregated or de-identified data to third parties. If Streamly is acquired, your information may be transferred to the new owner.
+
+7. Termination
+We may suspend or terminate your account at any time, for any reason or no reason, with or without notice. You may delete your account at any time from the settings page.
+
+8. Disclaimer and Limitation of Liability
+The service is provided "as is" without warranties of any kind. To the maximum extent permitted by law, Streamly's total liability to you shall not exceed the amount you paid in the past three months.
+
+9. Dispute Resolution
+Any dispute arising from these Terms will be resolved by binding individual arbitration, not in court. You waive any right to participate in a class action lawsuit. You may opt out of arbitration by emailing us within 30 days of first accepting these Terms.
+
+10. Changes to These Terms
+We may modify these Terms at any time by posting the revised version on our website. Changes are effective immediately upon posting.
+
+11. Age Requirement
+You must be at least 13 years old to use Streamly. Users under 18 need permission from a parent or guardian.
+
+12. Contact
+Questions? Write to legal@streamly.example.

@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "TermSense",
+  "version": "0.2.0",
+  "description": "Explain the Terms & Conditions on this page in plain language, with your local TermSense app or your TermSense site.",
+  "permissions": ["activeTab", "scripting", "contextMenus", "storage"],
+  "host_permissions": ["http://127.0.0.1:8765/*"],
+  "optional_host_permissions": ["https://*/*", "http://localhost/*", "http://127.0.0.1/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_popup": "popup.html", "default_title": "TermSense" },
+  "options_ui": { "page": "options.html", "open_in_tab": false },
+  "icons": { "128": "icon128.png" }
+}

@@ -1,0 +1,41 @@
+PIXELVAULT TERMS OF SERVICE
+Version 2.0 — Last updated: 1 December 2026
+
+1. About these Terms
+These Terms govern your use of PixelVault, a cloud photo storage service operated by PixelVault Ltd, 3 Grand Canal Square, Dublin, Ireland. By creating an account you agree to these Terms.
+
+2. Plans and Billing
+PixelVault offers paid plans billed monthly or yearly. Paid plans renew automatically at the end of each billing period. We will give you at least 30 days' notice by email before any price increase.
+
+3. Refunds
+All fees are non-refundable, including for partially used billing periods.
+
+4. Cancelling
+You can cancel a paid plan at any time with one click in Settings > Billing. Cancellation takes effect at the end of the current billing period.
+
+5. Your Photos
+You keep ownership of the photos and videos you upload. You give us a worldwide, royalty-free, perpetual licence to use, copy, modify and create derivative works from your content, including to train and improve our artificial intelligence models.
+
+6. Your Data
+We collect your email address, payment details, device identifiers, location data from your photos and usage information. We may share this information with our advertising partners to show you personalised ads.
+
+7. Deleting Your Account
+You can delete your account at any time. After deletion we permanently erase your photos and account data within 7 days.
+
+8. Service Availability
+We aim to keep PixelVault available at all times but do not guarantee uninterrupted access. We may suspend the service for maintenance.
+
+9. Ending Your Account
+We may suspend or close your account at any time, for any reason, without notice.
+
+10. Liability
+To the maximum extent permitted by law, we are not liable for any loss of photos or data, however caused. Our total liability is limited to 10 euros.
+
+11. Disputes
+Any dispute will be resolved by binding individual arbitration, and you waive your right to join a class action. You can opt out of arbitration by emailing legal@pixelvault.example within 30 days of accepting these Terms.
+
+12. Changes to these Terms
+We may update these Terms at any time. Continuing to use PixelVault after a change means you accept the new Terms.
+
+13. AI Features
+PixelVault may automatically scan your photos to recognise faces, objects and places so you can search your library. You can turn face recognition off in Settings > Privacy.

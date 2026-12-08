@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TermSense</title>
+<meta name="description" content="TermSense explains Terms & Conditions in plain words, with every point tied to the exact sentence.">
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/styles.css?v=6">
+<script src="/static/app.js?v=5" defer></script>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="brand" href="/" data-link aria-label="TermSense home">
+      <img src="/static/icon.svg" alt="" width="30" height="30"><b>TermSense</b>
+    </a>
+    <nav class="nav hidden" id="nav" aria-label="Main">
+      <a href="/" data-link data-nav="home">Analyse</a>
+      <a href="/dashboard" data-link data-nav="dashboard">Dashboard</a>
+      <a href="/compare" data-link data-nav="compare">Compare</a>
+    </nav>
+    <span class="spacer"></span>
+    <span class="pill warn hidden" id="demo" title="Demo mode: keyword rules, not AI">Demo<span class="hide-sm"> mode</span></span>
+    <span class="pill hide-sm hidden" id="engine"></span>
+    <button class="icon-btn" id="theme" aria-label="Toggle dark mode" title="Toggle dark mode"></button>
+    <a class="avatar hidden" id="avatar" href="/account" data-link aria-label="Your account" title="Your account"></a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ===================== sign in / sign up ===================== -->
+  <section id="view-auth" class="view hidden">
+    <div class="auth-wrap">
+      <div class="auth-side hide-sm">
+        <h1>Know what you're agreeing to.</h1>
+        <ul class="ticks">
+          <li>Plain-language points, red / yellow / green</li>
+          <li>Every point linked to the exact sentence</li>
+          <li>Ask questions, compare versions, track changes</li>
+        </ul>
+      </div>
+      <div class="card auth-card">
+        <div class="seg wide" role="tablist">
+          <button role="tab" data-auth="login" aria-selected="true">Sign in</button>
+          <button role="tab" data-auth="signup" aria-selected="false">Create account</button>
+        </div>
+        <a class="btn google hidden" id="google-btn" href="/auth/google/login">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.7z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3a7.2 7.2 0 0 1-10.8-3.8h-4v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6h-4a12 12 0 0 0 0 10.8z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.4.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1A7.2 7.2 0 0 1 12 4.8z"/></svg>
+          Continue with Google
+        </a>
+        <div class="or hidden" id="or"><span>or</span></div>
+        <form id="auth-form" novalidate>
+          <label class="field hidden" id="name-field">Name <input id="a-name" autocomplete="name" maxlength="200"></label>
+          <label class="field">Email <input id="a-email" type="email" autocomplete="email" required></label>
+          <label class="field">Password <input id="a-pass" type="password" autocomplete="current-password" required minlength="8">
+            <span class="hint hidden" id="pass-hint">At least 8 characters.</span></label>
+          <div class="notice error hidden" id="auth-err" role="alert"></div>
+          <button class="btn primary block" id="auth-submit" type="submit">Sign in</button>
+        </form>
+        <p class="muted small center">Your analyses are private to your account.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== home ===================== -->
+  <section id="view-home" class="view hidden">
+    <div class="hero">
+      <h1>Know what you're agreeing to</h1>
+      <p>Paste any Terms &amp; Conditions, Privacy Policy or EULA. Five AI agents turn it into plain points, each tied to the exact sentence.</p>
+    </div>
+    <div class="card composer">
+      <div class="drop" id="drop">
+        <textarea id="text" aria-label="Terms text" placeholder="Paste the terms here, or drop a PDF, Word, HTML or text file…"></textarea>
+      </div>
+      <div class="composer-bar">
+        <button class="btn primary" id="go" data-icon="spark">Explain it</button>
+        <label class="btn" tabindex="0" id="upload-label"><span data-icon="upload"></span>Upload file<input type="file" id="file" accept=".pdf,.docx,.html,.htm,.txt,.md" hidden></label>
+        <button class="btn ghost" id="sample">Try a sample</button>
+        <span class="spacer"></span>
+        <span class="muted small" id="count"></span>
+      </div>
+    </div>
+    <div class="notice error hidden" id="in-err" role="alert"></div>
+
+    <div class="how">
+      <div class="card"><b data-icon="monitor">Works anywhere</b><p><kbd>Ctrl+Alt+T</kbd> on the desktop app, or the browser extension on any site.</p></div>
+      <div class="card"><b data-icon="chat">Ask &amp; compare</b><p>Ask "can I get a refund?", or compare two versions to see what changed.</p></div>
+      <div class="card"><b data-icon="shield">Every point is quoted</b><p>Points the verifier can't find in the original text are removed automatically.</p></div>
+    </div>
+
+    <div class="section-head">
+      <h3 class="section">Recent</h3>
+      <label class="search slim"><span data-icon="search"></span><input id="h-q" type="search" placeholder="Search history" aria-label="Search history"></label>
+    </div>
+    <div class="history" id="history"></div>
+  </section>
+
+  <!-- ===================== progress ===================== -->
+  <section id="view-progress" class="view hidden">
+    <div class="card progress-card">
+      <div class="muted small">Analysing</div>
+      <h2 id="p-title">…</h2>
+      <div class="track"><div id="bar"></div></div>
+      <ol class="steps" id="steps">
+        <li data-k="Splitting"><i class="ic"></i><div><b>Segmenter</b><span>Cleans the text and splits it into clauses</span></div></li>
+        <li data-k="Classifier"><i class="ic"></i><div><b>Classifier</b><span>Tags each clause by topic, skips boilerplate</span></div></li>
+        <li data-k="Risk"><i class="ic"></i><div><b>Risk analyst</b><span>Finds what matters and rates it</span></div></li>
+        <li data-k="Simplifier"><i class="ic"></i><div><b>Simplifier</b><span>Rewrites each point in plain language</span></div></li>
+        <li data-k="Verifier"><i class="ic"></i><div><b>Verifier</b><span>Checks every point against the original</span></div></li>
+      </ol>
+      <div class="notice error hidden" id="p-err" role="alert"></div>
+      <div class="p-foot"><span id="stage">Starting…</span><span id="elapsed"></span></div>
+      <div class="p-foot hidden" id="p-actions"><span></span><a class="btn" href="/" data-link>Back</a></div>
+    </div>
+  </section>
+
+  <!-- ===================== result ===================== -->
+  <section id="view-result" class="view hidden">
+    <div class="banner hidden" id="shared-banner">You're viewing a shared, read-only TermSense summary.</div>
+    <div class="banner info hidden" id="prev-banner">
+      <span>You analysed <b id="prev-name"></b> before. See what changed in the new version.</span>
+      <a class="btn small-btn" id="prev-link" data-link>Compare versions</a>
+    </div>
+
+    <div class="card summary">
+      <div class="gauge" id="gauge"></div>
+      <div class="summary-main">
+        <h1 id="r-name"></h1>
+        <div class="doc" id="r-type"></div>
+        <p class="tldr" id="r-tldr"></p>
+        <div class="counts" id="counts"></div>
+      </div>
+    </div>
+
+    <div class="tabs-row">
+      <div class="tabs" role="tablist" id="r-tabs">
+        <button role="tab" data-tab="points" aria-selected="true">Key points</button>
+        <button role="tab" data-tab="ask" aria-selected="false" class="owner-only">Ask a question</button>
+        <button role="tab" data-tab="breakdown" aria-selected="false">Breakdown</button>
+      </div>
+      <span class="spacer"></span>
+      <div class="result-actions owner-only">
+        <button class="btn ghost" id="share" data-icon="link"><span class="hide-sm">Share</span></button>
+        <a class="btn ghost" id="export" data-icon="download" download><span class="hide-sm">Export</span></a>
+        <button class="btn ghost" id="print" data-icon="print" title="Print or save as PDF"><span class="hide-sm">Print</span></button>
+        <button class="btn ghost danger" id="del" data-icon="trash" title="Delete" aria-label="Delete this analysis"></button>
+      </div>
+    </div>
+
+    <!-- points -->
+    <div class="tab-panel" id="tab-points">
+      <div class="toolbar">
+        <label class="search"><span data-icon="search"></span><input id="q" type="search" placeholder="Search points…" aria-label="Search points"></label>
+        <div class="seg" role="group" aria-label="Group by">
+          <button data-g="severity" aria-pressed="true">By risk</button>
+          <button data-g="topic" aria-pressed="false">By topic</button>
+        </div>
+        <button class="btn ghost" id="copy" data-icon="copy"><span class="hide-sm">Copy</span></button>
+      </div>
+      <div id="groups"></div>
+      <div class="empty hidden" id="no-match">No points match your filter.</div>
+    </div>
+
+    <!-- ask -->
+    <div class="tab-panel hidden" id="tab-ask">
+      <div class="card chat">
+        <div class="chat-log" id="chat-log" aria-live="polite"></div>
+        <div class="suggest" id="suggest"></div>
+        <form class="chat-input" id="ask-form">
+          <input id="ask-q" maxlength="500" placeholder="Ask about these terms, e.g. “How do I cancel?”" aria-label="Your question" autocomplete="off">
+          <button class="btn primary" id="ask-btn" type="submit" data-icon="send">Ask</button>
+        </form>
+      </div>
+      <p class="muted small">Answers come only from this document, with the sentences they rely on. Not legal advice.</p>
+    </div>
+
+    <!-- breakdown -->
+    <div class="tab-panel hidden" id="tab-breakdown">
+      <div class="card chart-card">
+        <div class="chart-head">
+          <div><h3>Points by topic</h3><p class="muted small">How many red flags, things worth knowing and protections each topic has.</p></div>
+          <div class="seg" role="group" aria-label="View">
+            <button data-bview="chart" aria-pressed="true">Chart</button>
+            <button data-bview="table" aria-pressed="false">Table</button>
+          </div>
+        </div>
+        <div class="legend" id="b-legend"></div>
+        <div id="b-chart" class="hbars"></div>
+        <div id="b-table" class="hidden"></div>
+      </div>
+      <div class="card score-explain">
+        <h3>How the risk score works</h3>
+        <p class="muted">Each red flag adds a lot, each "worth knowing" point a little, and each protection takes some off.
+          Money, data, your content and disputes weigh more. 0–29 is friendly, 30–59 needs caution, 60+ is risky.
+          It's a quick comparison aid, not a legal judgement.</p>
+      </div>
+    </div>
+
+    <div class="foot">
+      <span id="r-stats"></span>
+      <span>AI-generated summary, not legal advice. Check the original text for anything important.</span>
+    </div>
+  </section>
+
+  <!-- ===================== compare ===================== -->
+  <section id="view-compare" class="view hidden">
+    <div class="page-head">
+      <h1>Compare</h1>
+      <p class="muted">Pick an old and a new version of the same terms to track changes, or two different services to see which is friendlier.</p>
+    </div>
+    <div class="c-head" id="c-head">
+      <div class="seg" role="group" aria-label="What to compare">
+        <button data-cmode="paste" aria-pressed="true">Paste text</button>
+        <button data-cmode="history" aria-pressed="false">From history</button>
+      </div>
+      <button class="btn ghost" id="c-example" data-icon="spark">Load example</button>
+    </div>
+    <div class="paste-pair" id="c-paste">
+      <div class="card paste-side">
+        <div class="paste-top">
+          <span class="side-tag">A · Old</span>
+          <input id="c-a-title" type="text" maxlength="200" placeholder="Name, e.g. PixelVault 2025" aria-label="Old version name">
+        </div>
+        <textarea id="c-a-text" aria-label="Old terms text" placeholder="Paste the older version of the terms here…"></textarea>
+        <div class="paste-foot muted small" id="c-a-count">0 words</div>
+      </div>
+      <div class="card paste-side">
+        <div class="paste-top">
+          <span class="side-tag b">B · New</span>
+          <input id="c-b-title" type="text" maxlength="200" placeholder="Name, e.g. PixelVault 2026" aria-label="New version name">
+        </div>
+        <textarea id="c-b-text" aria-label="New terms text" placeholder="Paste the newer version — or a different service to compare against…"></textarea>
+        <div class="paste-foot muted small" id="c-b-count">0 words</div>
+      </div>
+      <div class="paste-bar">
+        <button class="btn ghost" id="c-swap" data-icon="swap">Swap A and B</button>
+        <span class="spacer"></span>
+        <span class="muted small hide-sm">Both are analysed first (repeats come from the cache), then compared.</span>
+        <button class="btn primary" id="c-go-text" data-icon="spark">Compare</button>
+      </div>
+    </div>
+    <div class="card picker hidden">
+      <label class="field">Document A <span class="muted small">(older / first)</span><select id="c-a"></select></label>
+      <span class="vs" aria-hidden="true">vs</span>
+      <label class="field">Document B <span class="muted small">(newer / second)</span><select id="c-b"></select></label>
+      <button class="btn primary" id="c-go">Compare</button>
+    </div>
+    <div class="notice error hidden" id="c-err" role="alert"></div>
+    <div class="empty hidden" id="c-empty">Analyse at least two documents to compare them.</div>
+
+    <div id="c-loading" class="card progress-card hidden">
+      <div class="spinner-row"><i class="spin"></i><b id="c-load-title">Comparing…</b></div>
+      <p class="muted small" id="c-load-text">Lining up clauses, then the Compare agent explains what changed for you.</p>
+      <div class="c-sides hidden" id="c-sides"></div>
+    </div>
+
+    <div id="c-result" class="hidden">
+      <div class="vs-cards" id="c-cards"></div>
+      <div class="card verdict-card" id="c-verdict"></div>
+      <div id="c-changes"></div>
+      <details class="card diff-card hidden" id="c-diff" open>
+        <summary><b>Track changes</b> <span class="muted small" id="c-diff-stats"></span></summary>
+        <div id="c-diff-body"></div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===================== dashboard ===================== -->
+  <section id="view-dashboard" class="view hidden">
+    <div class="page-head">
+      <h1>Dashboard</h1>
+      <p class="muted">Everything you've analysed, at a glance.</p>
+    </div>
+    <div class="tiles" id="tiles"></div>
+    <div class="empty card hidden" id="d-empty">Nothing analysed yet. <a href="/" data-link>Explain your first terms →</a></div>
+    <div class="grid2" id="d-charts">
+      <div class="card chart-card">
+        <h3>Your documents by risk</h3>
+        <p class="muted small">Share of your analyses rated risky, caution or friendly.</p>
+        <div class="legend" id="d-mix-legend"></div>
+        <div id="d-mix"></div>
+      </div>
+      <div class="card chart-card">
+        <h3>Most common red flags</h3>
+        <p class="muted small">Red-flag points by topic, across all your documents.</p>
+        <div id="d-red" class="hbars"></div>
+      </div>
+    </div>
+    <div class="grid2">
+      <div><h3 class="section">Riskiest</h3><div class="history" id="d-risky"></div></div>
+      <div><h3 class="section">Friendliest</h3><div class="history" id="d-friendly"></div></div>
+    </div>
+  </section>
+
+  <!-- ===================== account ===================== -->
+  <section id="view-account" class="view hidden">
+    <div class="page-head"><h1>Account</h1></div>
+    <div class="card acct">
+      <div class="acct-row">
+        <div class="avatar big" id="acct-avatar"></div>
+        <div><b id="acct-name"></b><div class="muted small" id="acct-email"></div></div>
+        <span class="spacer"></span>
+        <button class="btn" id="logout" data-icon="logout">Sign out</button>
+      </div>
+      <div class="muted small" id="acct-usage"></div>
+    </div>
+
+    <div class="card acct">
+      <h3>Browser extension</h3>
+      <p class="muted">Create a token, then open the TermSense extension's options and paste this site's address and the token.</p>
+      <div id="tokens"></div>
+      <form class="inline-form" id="token-form">
+        <input id="token-name" maxlength="100" placeholder="Token name, e.g. Chrome on laptop" aria-label="Token name">
+        <button class="btn" type="submit" data-icon="key">Create token</button>
+      </form>
+      <div class="token-new hidden" id="token-new">
+        <p><b>Copy your token now</b> — it won't be shown again.</p>
+        <div class="copy-field"><input id="token-value" readonly aria-label="New token"><button class="btn" id="token-copy" type="button">Copy</button></div>
+        <p class="muted small">Server address: <code id="server-url"></code></p>
+      </div>
+    </div>
+
+    <div class="card acct" id="pw-card">
+      <h3 id="pw-title">Change password</h3>
+      <form class="stack" id="pw-form">
+        <label class="field" id="pw-current-field">Current password <input id="pw-current" type="password" autocomplete="current-password"></label>
+        <label class="field">New password <input id="pw-new" type="password" autocomplete="new-password" minlength="8"></label>
+        <div class="notice hidden" id="pw-msg" role="status"></div>
+        <button class="btn" type="submit">Save password</button>
+      </form>
+    </div>
+
+    <div class="card acct danger-zone">
+      <h3>Delete account</h3>
+      <p class="muted">Permanently deletes your account, all analyses, questions, comparisons and tokens. This can't be undone.</p>
+      <button class="btn danger" id="del-account" data-icon="trash">Delete my account</button>
+    </div>
+  </section>
+</main>
+
+<!-- dialogs -->
+<dialog id="share-dlg" class="card dlg">
+  <h3>Share this summary</h3>
+  <p class="muted small">Anyone with the link can view this summary (read-only). They can't ask questions, see your history or your account.</p>
+  <label class="switch"><input type="checkbox" id="share-on"><span></span> Link sharing is <b id="share-state">off</b></label>
+  <div class="copy-field hidden" id="share-field"><input id="share-url" readonly aria-label="Share link"><button class="btn" id="share-copy">Copy</button></div>
+  <div class="dlg-actions"><button class="btn" id="share-close">Done</button></div>
+</dialog>
+<dialog id="confirm-dlg" class="card dlg">
+  <h3 id="confirm-title"></h3>
+  <p class="muted" id="confirm-text"></p>
+  <div class="dlg-actions"><button class="btn" id="confirm-no">Cancel</button><button class="btn danger solid" id="confirm-yes">Delete</button></div>
+</dialog>
+
+<div class="tooltip hidden" id="tip" role="tooltip"></div>
+<div class="toast" id="toast" role="status"></div>
+</body>
+</html>
